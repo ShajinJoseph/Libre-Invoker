@@ -28,3 +28,13 @@ jobs:
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph-template.hf.space)
           echo "LibreChat: $STATUS"
+
+      - name: Ping OmniVoice (ShajinJoseph1)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph1-omnivoice.hf.space)
+          echo "OmniVoice (ShajinJoseph1): $STATUS"
+
+      - name: Ping OmniVoice (ShajinJoseph2)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph2-omnivoice.hf.space)
+          echo "OmniVoice (ShajinJoseph2): $STATUS"
