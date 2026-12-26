@@ -14,11 +14,6 @@ jobs:
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph-meilisearch.hf.space/health)
           echo "Meilisearch: $STATUS"
 
-      - name: Ping Code Interpreter
-        run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph-code-interpreter.hf.space/health)
-          echo "Code Interpreter: $STATUS"
-
       - name: Ping RAG API
         run: |
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph1-rag-api.hf.space/health)
@@ -30,11 +25,25 @@ jobs:
           echo "LibreChat: $STATUS"
 
       - name: Ping OmniVoice (ShajinJoseph1)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_SHAJINJOSEPH1 }}
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph1-omnivoice.hf.space)
+          if [ -n "$HF_TOKEN" ]; then
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $HF_TOKEN" https://shajinjoseph1-omnivoice.hf.space)
+          else
+            echo "HF_TOKEN_SHAJINJOSEPH1 is not set; falling back to unauthenticated request"
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph1-omnivoice.hf.space)
+          fi
           echo "OmniVoice (ShajinJoseph1): $STATUS"
 
       - name: Ping OmniVoice (ShajinJoseph2)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_SHAJINJOSEPH2 }}
         run: |
-          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph2-omnivoice.hf.space)
+          if [ -n "$HF_TOKEN" ]; then
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $HF_TOKEN" https://shajinjoseph2-omnivoice.hf.space)
+          else
+            echo "HF_TOKEN_SHAJINJOSEPH2 is not set; falling back to unauthenticated request"
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph2-omnivoice.hf.space)
+          fi
           echo "OmniVoice (ShajinJoseph2): $STATUS"
