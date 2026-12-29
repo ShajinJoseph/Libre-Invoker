@@ -47,3 +47,20 @@ jobs:
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph2-omnivoice.hf.space)
           fi
           echo "OmniVoice (ShajinJoseph2): $STATUS"
+
+      - name: Ping Product Reel Gen (ShajinJoseph2)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN_SHAJINJOSEPH2 }}
+        run: |
+          if [ -n "$HF_TOKEN" ]; then
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer $HF_TOKEN" https://shajinjoseph2-product-reel-gen.hf.space)
+          else
+            echo "HF_TOKEN_SHAJINJOSEPH2 is not set; falling back to unauthenticated request"
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph2-product-reel-gen.hf.space)
+          fi
+          echo "Product Reel Gen (ShajinJoseph2): $STATUS"
+
+      - name: Ping Product Image Gen (ShajinJoseph1)
+        run: |
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://shajinjoseph1-product-image-gen.hf.space)
+          echo "Product Image Gen (ShajinJoseph1): $STATUS"
